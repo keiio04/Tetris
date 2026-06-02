@@ -24,3 +24,179 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* === GAME BOOT TRANSITION OVERLAY === */
+#game-boot-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#game-boot-overlay.hidden {
+    display: none !important;
+}
+
+.shutter {
+    position: absolute;
+    top: 0;
+    width: 50.5vw;
+    height: 100vh;
+    background: #07090e;
+    box-shadow: 0 0 50px rgba(0, 210, 255, 0.15);
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 1;
+    background-image: 
+        radial-gradient(circle at center, rgba(20, 25, 38, 0.8) 0%, #07090e 100%),
+        linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.left-shutter {
+    left: 0;
+    border-right: 3px solid #00d2ff;
+    box-shadow: inset -10px 0 30px rgba(0, 210, 255, 0.05), 10px 0 30px rgba(0, 210, 255, 0.2);
+    transform: translateX(0);
+}
+
+.right-shutter {
+    right: 0;
+    border-left: 3px solid #00d2ff;
+    box-shadow: inset 10px 0 30px rgba(0, 210, 255, 0.05), -10px 0 30px rgba(0, 210, 255, 0.2);
+    transform: translateX(0);
+}
+
+#game-boot-overlay.open .left-shutter {
+    transform: translateX(-100%);
+}
+
+#game-boot-overlay.open .right-shutter {
+    transform: translateX(100%);
+}
+
+.boot-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#game-boot-overlay.open .boot-content {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.boot-text {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #00d2ff;
+    text-shadow: 0 0 25px rgba(0, 210, 255, 0.6);
+    animation: textPulse 1s infinite alternate;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+}
+
+.boot-scanner {
+    width: 250px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00d2ff, #ff26a5, #00d2ff, transparent);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+    position: relative;
+    animation: scanMove 2s infinite ease-in-out;
+}
+
+@keyframes textPulse {
+    from {
+        opacity: 0.5;
+        text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 30px rgba(0, 210, 255, 0.8), 0 0 10px rgba(255, 38, 165, 0.5);
+    }
+}
+
+@keyframes scanMove {
+    0% {
+        transform: translateY(-25px);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translateY(25px);
+        opacity: 1;
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        transform: translateY(-25px);
+        opacity: 0.5;
+    }
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+
+/* Floating Points Text Animation */
+@keyframes floatUpAndFade {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(0);
+        text-shadow: 0 0 10px white;
+    }
+    20% {
+        opacity: 1;
+        transform: scale(1.5) translateY(-20px);
+        text-shadow: 0 0 20px white;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1) translateY(-60px);
+        text-shadow: 0 0 5px currentColor;
+    }
+}
+
+.floating-text {
+    position: absolute;
+    font-size: 2rem;
+    font-weight: 900;
+    pointer-events: none;
+    z-index: 100;
+    animation: floatUpAndFade 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes flashRow {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(3) drop-shadow(0 0 20px white); }
+    100% { filter: brightness(1); }
+}
+
+.flash-row {
+    animation: flashRow 0.3s ease-out;
+}
+
+/* HIDE NEXT.JS DEV INDICATOR (the "N" logo at bottom) */
+nextjs-portal {
+    display: none !important;
+}
